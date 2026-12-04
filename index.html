@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peña Bética Aracena · Restaurante en Aracena · Beticismo con sabor a Sierra</title>
+<meta name="description" content="Restaurante en el centro de Aracena. Elaborados propios y productos locales de la Sierra, San Jacobo XXL de presa ibérica, hamburguesas y el Betis en directo. Reservas: 623 52 54 12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0b7a3e; --green-2:#13a356; --deep:#06281a; --deep-2:#0c3b26;
+  --cream:#f8f3e8; --paper:#fffcf5; --gold:#d9b45a; --gold-2:#f0d48a;
+  --ink:#1a1f1b; --muted:#5f6b63; --line:#e7dfcc;
+  --r:22px; --shadow:0 24px 50px -24px rgba(6,40,26,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.12}
+.hand{font-family:'Caveat',cursive;color:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.7rem;border-radius:999px;font-weight:700;font-size:.98rem;transition:.25s;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+.btn svg{width:20px;height:20px}
+.btn-green{background:var(--green-2);color:#fff;box-shadow:0 14px 28px -12px rgba(19,163,86,.8)}
+.btn-green:hover{transform:translateY(-2px);background:#17b862}
+.btn-gold{background:var(--gold);color:var(--deep)}
+.btn-gold:hover{background:var(--gold-2);transform:translateY(-2px)}
+.btn-line{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-line:hover{background:#fff;color:var(--deep)}
+
+/* stripes motif */
+.stripes{background:repeating-linear-gradient(90deg,var(--green) 0 26px,#fff 26px 52px)}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(6,40,26,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px -15px rgba(0,0,0,.6)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;color:#fff}
+.crest{width:48px;height:48px;flex:0 0 48px}
+.brand b{font-family:'Playfair Display',serif;font-size:1.15rem;display:block;line-height:1}
+.brand small{font-size:.68rem;letter-spacing:3px;color:var(--gold-2);text-transform:uppercase}
+.menu{display:flex;gap:1.8rem;align-items:center;color:#fff;font-weight:500;font-size:.95rem}
+.menu a:not(.btn):hover{color:var(--gold-2)}
+.menu .btn{padding:.65rem 1.25rem;font-size:.9rem}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+.burger svg{width:30px;height:30px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:8rem 0 5rem;
+  background:radial-gradient(ellipse at 75% 30%,rgba(19,163,86,.45),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(217,180,90,.18),transparent 50%),linear-gradient(160deg,#04190f 0%,var(--deep) 45%,var(--deep-2) 100%)}
+.hero .mountains{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;opacity:.9}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:.45rem 1rem;border-radius:999px;font-size:.85rem;margin-bottom:1.4rem}
+.pill .stars{color:var(--gold-2);letter-spacing:1px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;margin-bottom:.4rem}
+.hero h1 em{color:var(--green-2);font-style:italic}
+.hero .hand{font-size:clamp(1.7rem,3vw,2.3rem);display:block;margin-bottom:1.3rem}
+.hero p.lead{font-size:1.12rem;color:rgba(255,255,255,.85);max-width:560px;margin-bottom:2.1rem}
+.ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-facts{display:flex;gap:2.4rem;margin-top:2.8rem;flex-wrap:wrap}
+.hero-facts strong{display:block;font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--gold-2)}
+.hero-facts span{font-size:.85rem;color:rgba(255,255,255,.75)}
+
+/* hero plate card */
+.plate-card{position:relative;background:linear-gradient(160deg,#fffaf0,#f3e7cc);color:var(--ink);border-radius:28px;padding:2rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:rotate(2deg)}
+.plate-card::before{content:"";position:absolute;inset:0 0 auto;height:14px;border-radius:28px 28px 0 0;background:repeating-linear-gradient(90deg,var(--green) 0 18px,#fff 18px 36px)}
+.plate-card .tag{display:inline-block;background:var(--deep);color:var(--gold-2);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px;margin:.6rem 0 1rem}
+.plate-card h3{font-size:1.9rem;margin-bottom:.4rem}
+.plate-card p{color:var(--muted);font-size:.95rem}
+.plate-card .plate{width:100%;height:auto;margin:1.2rem 0}
+.plate-card .row{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #d8c9a4;padding-top:1rem}
+.plate-card .row b{font-size:.9rem}
+.sticker{position:absolute;right:-18px;top:-22px;width:110px;height:110px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;text-align:center;font-weight:800;font-size:.85rem;line-height:1.1;transform:rotate(-12deg);box-shadow:0 14px 30px -10px rgba(0,0,0,.5);border:3px dashed var(--deep)}
+.sticker span{font-family:'Playfair Display',serif;font-size:1.5rem;display:block}
+
+/* ribbon */
+.ribbon{background:var(--green);color:#fff;overflow:hidden;white-space:nowrap;padding:.95rem 0;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:.9rem}
+.ribbon .track{display:inline-flex;gap:2.5rem;animation:slide 28s linear infinite}
+.ribbon .track span{display:inline-flex;align-items:center;gap:2.5rem}
+.ribbon .track span::after{content:"✦";color:var(--gold-2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:6rem 0}
+.head{text-align:center;max-width:700px;margin:0 auto 3.2rem}
+.head .hand{font-size:1.9rem}
+.head h2{font-size:clamp(2rem,4vw,3rem);color:var(--deep);margin:.1rem 0 .8rem}
+.head p{color:var(--muted)}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.8rem 1.5rem;transition:.3s}
+.feat:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.feat .ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;display:grid;place-items:center;margin-bottom:1.1rem}
+.feat .ic svg{width:28px;height:28px}
+.feat h3{font-size:1.2rem;color:var(--deep);margin-bottom:.35rem}
+.feat p{font-size:.92rem;color:var(--muted)}
+
+/* NAVIDAD */
+.xmas{background:linear-gradient(160deg,var(--deep) 0%,#0a3322 100%);color:#fff;position:relative;overflow:hidden}
+.xmas .snow{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),radial-gradient(2px 2px at 300px 40px,#fff,transparent);background-size:340px 200px;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:0 400px}}
+.xmas .head h2{color:#fff}.xmas .head p{color:rgba(255,255,255,.75)}
+.xmas-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;position:relative}
+.menu-card{background:var(--paper);color:var(--ink);border-radius:28px;padding:2.6rem;box-shadow:0 40px 70px -30px rgba(0,0,0,.8);position:relative}
+.menu-card .price{position:absolute;top:2rem;right:2rem;background:var(--green);color:#fff;border-radius:18px;padding:.8rem 1.2rem;text-align:center;line-height:1}
+.menu-card .price b{font-family:'Playfair Display',serif;font-size:2.2rem;display:block}
+.menu-card .price small{font-size:.72rem;letter-spacing:1px;text-transform:uppercase}
+.menu-card h3{font-size:2rem;color:var(--deep);margin-bottom:.3rem}
+.menu-card .sub{color:var(--muted);margin-bottom:1.6rem}
+.course{margin-bottom:1.4rem}
+.course h4{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--green);line-height:1;margin-bottom:.4rem}
+.course ul{list-style:none;display:grid;gap:.3rem}
+.course li{display:flex;gap:.6rem;align-items:baseline;font-weight:500}
+.course li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:0 0 6px;transform:translateY(-2px)}
+.course .or{font-size:.82rem;color:var(--muted);font-style:italic;margin-left:1.1rem}
+.hours-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:28px;padding:2.4rem;backdrop-filter:blur(6px)}
+.hours-card h3{font-size:1.6rem;margin-bottom:1.3rem}
+.hrow{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px dashed rgba(255,255,255,.2)}
+.hrow:last-of-type{border:0}
+.hrow span:last-child{color:var(--gold-2);font-weight:600;text-align:right}
+.hours-card .note{margin-top:1.4rem;font-size:.9rem;color:rgba(255,255,255,.75)}
+.hours-card .btn{width:100%;margin-top:1.6rem}
+
+/* CARTA */
+.tabs{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.tab{padding:.7rem 1.4rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--deep);transition:.2s}
+.tab.active,.tab:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+.panel{display:none;animation:fade .4s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dishes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.dish{display:flex;gap:1.2rem;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;align-items:center;transition:.25s}
+.dish:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.dish .thumb{width:92px;height:92px;border-radius:18px;flex:0 0 92px;display:grid;place-items:center}
+.dish .thumb svg{width:58px;height:58px}
+.dish h3{font-size:1.15rem;color:var(--deep);display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}
+.dish h3 .p{font-family:'Inter';font-size:1.05rem;color:var(--green);font-weight:800}
+.dish p{font-size:.88rem;color:var(--muted);margin-top:.25rem}
+.dish .badge{display:inline-block;margin-top:.5rem;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:#fdf1d3;color:#8a6414;padding:.25rem .6rem;border-radius:999px}
+.t1{background:linear-gradient(135deg,#f6e1b8,#e9c27a)}
+.t2{background:linear-gradient(135deg,#d7efdf,#9fd8b4)}
+.t3{background:linear-gradient(135deg,#f9d9cf,#efa98f)}
+.t4{background:linear-gradient(135deg,#e6e0f5,#bfb2e6)}
+.carta-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:2rem}
+
+/* TAKEAWAY */
+.take{background:var(--cream)}
+.take-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.take-visual{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(160deg,var(--green) 0%,var(--deep) 100%);aspect-ratio:1/1;display:grid;place-items:center;box-shadow:var(--shadow)}
+.take-visual svg{width:72%;height:auto}
+.take-visual .bubble{position:absolute;background:#fff;border-radius:18px;padding:.8rem 1rem;font-size:.85rem;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);max-width:220px}
+.take-visual .bubble b{color:var(--green)}
+.take h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--deep);margin:.2rem 0 1rem}
+.take p{color:var(--muted);margin-bottom:1.5rem}
+.checks{list-style:none;display:grid;gap:.8rem;margin-bottom:2rem}
+.checks li{display:flex;gap:.8rem;align-items:flex-start;font-weight:500}
+.checks li svg{width:24px;height:24px;flex:0 0 24px;color:var(--green-2)}
+
+/* BETIS */
+.match{background:var(--deep);color:#fff;position:relative;overflow:hidden;padding:5rem 0}
+.match::before{content:"";position:absolute;inset:0;opacity:.12;background:repeating-linear-gradient(90deg,var(--green-2) 0 60px,transparent 60px 120px)}
+.match-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.match h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.match h2 em{color:var(--green-2);font-style:italic}
+.match p{color:rgba(255,255,255,.8);max-width:560px;margin-top:.6rem}
+.scoreboard{display:flex;align-items:center;gap:1rem;background:#000;border:2px solid #222;border-radius:18px;padding:1rem 1.4rem;font-family:'Inter';box-shadow:0 0 0 6px rgba(19,163,86,.25)}
+.scoreboard .live{background:#e53935;color:#fff;font-size:.7rem;font-weight:800;padding:.2rem .5rem;border-radius:6px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.4}}
+.scoreboard b{font-size:1.1rem;letter-spacing:1px}
+.scoreboard .sc{white-space:nowrap;font-size:1.8rem;font-weight:800;color:var(--gold-2);font-variant-numeric:tabular-nums}
+
+/* REVIEWS */
+.rating-box{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:30px;padding:2.6rem;display:grid;grid-template-columns:auto 1fr;gap:2.4rem;align-items:center;box-shadow:var(--shadow)}
+.big-score{text-align:center}
+.big-score b{font-family:'Playfair Display',serif;font-size:4.5rem;color:var(--deep);line-height:1}
+.big-score .stars{color:#f4b400;font-size:1.5rem;letter-spacing:2px}
+.big-score small{color:var(--muted);display:block}
+.bars{display:grid;gap:.55rem}
+.bar{display:grid;grid-template-columns:20px 1fr;gap:.7rem;align-items:center;font-size:.85rem;color:var(--muted)}
+.bar i{height:10px;border-radius:99px;background:#f1ece0;overflow:hidden;position:relative}
+.bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:#f4b400;border-radius:99px}
+.rating-box .btn{margin-top:1.2rem}
+
+/* VISIT */
+.visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.visit-info{padding:3rem 2.6rem;background:linear-gradient(160deg,var(--green) 0%,var(--deep) 100%);color:#fff;display:flex;flex-direction:column;gap:1.4rem}
+.visit-info h2{font-size:2.2rem}
+.line{display:flex;gap:1rem;align-items:center}
+.line .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:0 0 48px}
+.line .ic svg{width:22px;height:22px}
+.line small{display:block;font-size:.78rem;color:rgba(255,255,255,.7)}
+.line b{font-size:1.05rem}
+.week{display:grid;gap:.35rem;font-size:.92rem;background:rgba(0,0,0,.18);padding:1rem 1.2rem;border-radius:16px}
+.week div{display:flex;justify-content:space-between}
+.week div span:last-child{color:var(--gold-2);font-weight:600}
+.map{min-height:460px;border:0;width:100%;height:100%;filter:saturate(.9)}
+
+/* RESERVA */
+.reserve{background:var(--cream)}
+.form-card{max-width:820px;margin:0 auto;background:#fff;border-radius:30px;padding:2.8rem;box-shadow:var(--shadow);border-top:12px solid transparent;border-image:repeating-linear-gradient(90deg,var(--green) 0 24px,#fff 24px 48px) 12}
+form{display:grid;gap:1rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+label{display:grid;gap:.35rem;font-size:.8rem;font-weight:700;color:var(--deep);text-transform:uppercase;letter-spacing:.5px}
+input,select,textarea{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;font-weight:400;padding:.85rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2);box-shadow:0 0 0 4px rgba(19,163,86,.15)}
+textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chips input{display:none}
+.chips label{text-transform:none;letter-spacing:0;font-weight:600;font-size:.9rem;padding:.6rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;display:inline-block;transition:.2s;background:var(--paper)}
+.chips input:checked+label{background:var(--green);border-color:var(--green);color:#fff}
+form .btn{width:100%;margin-top:.5rem}
+
+footer{background:#04190f;color:rgba(255,255,255,.65);padding:3rem 0 2rem;font-size:.9rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.socials{display:flex;gap:.7rem}
+.socials a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:.2s}
+.socials a:hover{background:var(--green-2)}
+.socials svg{width:19px;height:19px;color:#fff}
+.copy{text-align:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 28px -10px rgba(0,0,0,.5);animation:pulse 2.4s infinite}
+.wa svg{width:32px;height:32px;color:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:.8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .hero-grid,.xmas-grid,.take-grid,.visit-grid{grid-template-columns:1fr}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .plate-card{max-width:420px;margin:1rem auto 0}
+  .map{min-height:320px}
+}
+@media(max-width:760px){
+  .menu{position:fixed;top:72px;left:0;right:0;background:var(--deep);flex-direction:column;padding:1.6rem;gap:1.2rem;transform:translateY(-140%);transition:.35s}
+  .menu.open{transform:none}
+  .burger{display:block}
+  .features,.dishes,.g2,.g3{grid-template-columns:1fr}
+  .rating-box{grid-template-columns:1fr;text-align:center}
+  section{padding:4.5rem 0}
+  .menu-card,.hours-card,.form-card{padding:1.8rem}
+  .menu-card .price{position:static;display:inline-block;margin-bottom:1rem}
+  .sticker{right:-6px;width:92px;height:92px;font-size:.75rem}
+  .visit-info{padding:2.2rem 1.6rem}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></g></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.9A4 4 0 0 1 7.5 6a5 5 0 0 1 9 0A4 4 0 0 1 18 13.9V21H6z"/><path d="M6 17h12"/></g></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 7V2.5M16 10l4.3-1.4M14.5 14.5l2.7 3.7M9.5 14.5l-2.7 3.7M8 10L3.7 8.6"/></g></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></g></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></g></symbol>
+  <symbol id="i-google" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zM6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l5 7h-3l5 7H5l5-7H7z"/><path d="M12 16v6"/></g></symbol>
+  <!-- generic crest (no club logo) -->
+  <symbol id="crest" viewBox="0 0 64 64">
+    <path d="M32 3l24 8v17c0 16-10.5 27-24 33C18.5 55 8 44 8 28V11z" fill="#0b7a3e" stroke="#d9b45a" stroke-width="2.5"/>
+    <clipPath id="cp"><path d="M32 8l19 6.4v13.6c0 13-8.4 22-19 27-10.6-5-19-14-19-27V14.4z"/></clipPath>
+    <g clip-path="url(#cp)"><rect x="8" y="8" width="48" height="52" fill="#fff"/>
+      <rect x="12" y="8" width="6" height="52" fill="#0b7a3e"/><rect x="24" y="8" width="6" height="52" fill="#0b7a3e"/><rect x="36" y="8" width="6" height="52" fill="#0b7a3e"/><rect x="48" y="8" width="6" height="52" fill="#0b7a3e"/></g>
+    <rect x="17" y="24" width="30" height="13" rx="3" fill="#06281a"/>
+    <text x="32" y="33.5" text-anchor="middle" font-family="Playfair Display,serif" font-size="8.5" font-weight="700" fill="#f0d48a">P·B·A</text>
+  </symbol>
+</defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand"><svg class="crest"><use href="#crest"/></svg><span><b>Peña Bética</b><small>Aracena</small></span></a>
+    <nav class="menu" id="menu">
+      <a href="#navidad">Navidad</a>
+      <a href="#carta">Carta</a>
+      <a href="#llevar">Para llevar</a>
+      <a href="#visitanos">Visítanos</a>
+      <a href="#reservar" class="btn btn-green">Reservar mesa</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menú"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <svg class="mountains" viewBox="0 0 1440 400" preserveAspectRatio="none">
+    <path d="M0 260 L180 150 L320 230 L470 110 L640 220 L820 120 L980 210 L1140 100 L1300 200 L1440 140 V400 H0Z" fill="#0b3a25" opacity=".55"/>
+    <path d="M0 320 L150 240 L300 300 L460 210 L620 290 L790 220 L960 300 L1120 230 L1290 290 L1440 240 V400 H0Z" fill="#082d1c"/>
+    <g fill="#0a3a24"><path d="M90 330l14-34 14 34z"/><path d="M240 340l12-30 12 30z"/><path d="M700 320l16-40 16 40z"/><path d="M1180 330l14-34 14 34z"/><path d="M1350 340l12-28 12 28z"/></g>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="stars">★★★★★</span> 4,8 en Google · 328 reseñas</span>
+      <h1>Beticismo con <em>sabor a Sierra</em></h1>
+      <span class="hand">Elaborados propios y productos locales</span>
+      <p class="lead">Cocina casera en pleno centro de Aracena: ibéricos de la Sierra, nuestro famoso San Jacobo XXL de presa ibérica, hamburguesas de la casa y el Betis en directo. Ven a comer como en casa… pero en verdiblanco.</p>
+      <div class="ctas">
+        <a href="#reservar" class="btn btn-green"><svg><use href="#i-wa"/></svg> Reservar por WhatsApp</a>
+        <a href="#carta" class="btn btn-line">Ver la carta</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong>4,8★</strong><span>Valoración en Google</span></div>
+        <div><strong>XXL</strong><span>San Jacobo de presa ibérica</span></div>
+        <div><strong>100%</strong><span>Producto de la Sierra</span></div>
+      </div>
+    </div>
+
+    <div class="plate-card reveal">
+      <div class="sticker"><div><span>XXL</span>Reserva<br>con antelación</div></div>
+      <span class="tag">La estrella de la casa</span>
+      <h3>San Jacobo de presa ibérica</h3>
+      <p>Casero, enorme y delicioso. Para compartir (o no) con patatas y limón.</p>
+      <svg class="plate" viewBox="0 0 360 150">
+        <rect x="10" y="40" width="340" height="80" rx="14" fill="#c99863"/>
+        <rect x="10" y="40" width="340" height="80" rx="14" fill="url(#wood)" opacity=".6"/>
+        <defs><pattern id="wood" width="40" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h40" stroke="#a87742" stroke-width="1.2"/></pattern></defs>
+        <g fill="#b8732c" stroke="#8d5418" stroke-width="2">
+          <rect x="40" y="55" width="52" height="34" rx="9" transform="rotate(-8 66 72)"/>
+          <rect x="95" y="52" width="52" height="34" rx="9" transform="rotate(-8 121 69)"/>
+          <rect x="150" y="50" width="52" height="34" rx="9" transform="rotate(-8 176 67)"/>
+          <rect x="205" y="50" width="52" height="34" rx="9" transform="rotate(-8 231 67)"/>
+        </g>
+        <g fill="#f0c95a"><circle cx="275" cy="98" r="9"/><circle cx="292" cy="88" r="8"/><circle cx="300" cy="104" r="9"/><circle cx="62" cy="104" r="7"/><circle cx="120" cy="102" r="8"/></g>
+        <circle cx="310" cy="66" r="15" fill="#f4e15b" stroke="#c9b230" stroke-width="2"/><path d="M310 51v30M295 66h30" stroke="#c9b230" stroke-width="1.5"/>
+        <circle cx="160" cy="103" r="7" fill="#e2492c"/><circle cx="176" cy="106" r="6" fill="#e2492c"/>
+      </svg>
+      <div class="row"><b>📞 623 52 54 12</b><a href="https://wa.me/34623525412?text=Hola%2C%20quiero%20reservar%20un%20San%20Jacobo%20XXL" target="_blank" rel="noopener" class="btn btn-gold" style="padding:.6rem 1.1rem;font-size:.85rem">Encargar</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon"><div class="track">
+  <span>Ibéricos de la Sierra</span><span>San Jacobo XXL</span><span>Hamburguesas de la casa</span><span>El Betis en directo</span><span>Pide y recoge</span><span>Menú de Navidad</span>
+  <span>Ibéricos de la Sierra</span><span>San Jacobo XXL</span><span>Hamburguesas de la casa</span><span>El Betis en directo</span><span>Pide y recoge</span><span>Menú de Navidad</span>
+</div></div>
+
+<!-- FEATURES -->
+<section>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="hand">Bienvenidos a la Peña</span>
+      <h2>Mucho más que una peña</h2>
+      <p>Un restaurante donde se come de verdad, con producto de nuestra tierra y ese ambiente de casa que solo tiene una peña.</p>
+    </div>
+    <div class="features">
+      <div class="feat reveal"><div class="ic"><svg><use href="#i-chef"/></svg></div><h3>Elaborados propios</h3><p>Flamenquines, San Jacobos y postres caseros hechos aquí, cada día.</p></div>
+      <div class="feat reveal"><div class="ic"><svg><use href="#i-leaf"/></svg></div><h3>Producto local</h3><p>Ibérico y lo mejor de la Sierra de Aracena y de Huelva.</p></div>
+      <div class="feat reveal"><div class="ic"><svg><use href="#i-ball"/></svg></div><h3>El Betis en directo</h3><p>Todos los partidos con el mejor ambiente verdiblanco de la Sierra.</p></div>
+      <div class="feat reveal"><div class="ic"><svg><use href="#i-bag"/></svg></div><h3>Pide y recoge</h3><p>Haz tu pedido por WhatsApp y recógelo. Que el partido no te pare.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NAVIDAD -->
+<section class="xmas" id="navidad">
+  <div class="snow"></div>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="hand">¡Felices Fiestas!</span>
+      <h2>Esta Navidad, celébralo en la Peña</h2>
+      <p>Cenas de empresa, comidas familiares o con los amigos de siempre. Plazas limitadas: reserva con tiempo.</p>
+    </div>
+    <div class="xmas-grid">
+      <div class="menu-card reveal">
+        <div class="price"><b>38€</b><small>por persona</small></div>
+        <h3>Menú de Navidad</h3>
+        <p class="sub">Opción 1 · Producto de nuestra tierra</p>
+        <div class="course"><h4>Entrantes</h4><ul><li>Tabla de quesos</li><li>Paté ibérico al Pedro Ximénez</li><li>Gambas de Huelva</li></ul></div>
+        <div class="course"><h4>Plato principal</h4><ul><li>Flamenquín casero con bechamel</li></ul><p class="or">o bien</p><ul><li>Chipirones rellenos</li></ul></div>
+        <div class="course"><h4>Postre</h4><ul><li>Arroz con leche</li></ul></div>
+        <a href="https://wa.me/34623525412?text=Hola%2C%20quiero%20reservar%20el%20Men%C3%BA%20de%20Navidad" target="_blank" rel="noopener" class="btn btn-green" style="margin-top:.6rem"><svg><use href="#i-wa"/></svg> Reservar menú de Navidad</a>
+      </div>
+      <div class="hours-card reveal">
+        <h3>Horario de Navidad</h3>
+        <div class="hrow"><span>24 y 25 de diciembre</span><span>Solo almuerzo</span></div>
+        <div class="hrow"><span>31 de diciembre y 1 de enero</span><span>Solo almuerzo</span></div>
+        <div class="hrow"><span>6 de enero</span><span>Solo almuerzo</span></div>
+        <div class="hrow"><span>Resto de días</span><span>Horario habitual hasta cierre</span></div>
+        <p class="note">🎄 ¿Grupo grande o cena de empresa? Escríbenos y te preparamos algo a medida.</p>
+        <a href="#reservar" class="btn btn-gold">Consultar disponibilidad</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="hand">Para chuparse los dedos</span>
+      <h2>Nuestra carta</h2>
+      <p>Cocina de la Sierra, raciones para compartir y hamburguesas con mucho arte.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab active" data-t="sierra">De la Sierra</button>
+      <button class="tab" data-t="burgers">Hamburguesas</button>
+      <button class="tab" data-t="mas">Para compartir</button>
+    </div>
+
+    <div class="panel active" id="sierra">
+      <div class="dishes">
+        <div class="dish"><div class="thumb t1"><svg viewBox="0 0 60 60"><rect x="6" y="22" width="48" height="20" rx="6" fill="#b8732c" stroke="#8d5418" stroke-width="2"/><circle cx="48" cy="20" r="7" fill="#f4e15b"/></svg></div><div><h3>San Jacobo XXL de presa ibérica</h3><p>Casero, enorme y delicioso. Con patatas y limón.</p><span class="badge">Reservar con antelación</span></div></div>
+        <div class="dish"><div class="thumb t3"><svg viewBox="0 0 60 60"><path d="M10 34c8-14 32-14 40 0-8 8-32 8-40 0z" fill="#b8323a"/><path d="M16 32c6-6 22-6 28 0" stroke="#f3d5c8" stroke-width="2" fill="none"/></svg></div><div><h3>Carnes ibéricas a la brasa</h3><p>Presa, secreto y chorizo ibérico con patatas y verduras.</p></div></div>
+        <div class="dish"><div class="thumb t1"><svg viewBox="0 0 60 60"><circle cx="30" cy="32" r="20" fill="#e9c27a"/><path d="M18 26c6 6 18 6 24 0M20 36c5 5 15 5 20 0" stroke="#a33" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div><div><h3>Alcachofas con jamón ibérico</h3><p>Con su cremoso y virutas de jamón ibérico.</p></div></div>
+        <div class="dish"><div class="thumb t3"><svg viewBox="0 0 60 60"><path d="M12 30l30-10 8 8-30 12z" fill="#ef8f6a"/><path d="M14 40c10 4 26 4 34 0" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><div><h3>Salmón a la plancha</h3><p>Con salsa cremosa y tomate cherry.</p></div></div>
+        <div class="dish"><div class="thumb t1"><svg viewBox="0 0 60 60"><rect x="10" y="22" width="40" height="18" rx="9" fill="#c4802e" stroke="#8d5418" stroke-width="2"/><path d="M16 31h28" stroke="#f6e1b8" stroke-width="2" stroke-dasharray="3 3"/></svg></div><div><h3>Flamenquín casero</h3><p>Con bechamel, como lo hacían en casa.</p></div></div>
+        <div class="dish"><div class="thumb t2"><svg viewBox="0 0 60 60"><circle cx="30" cy="32" r="20" fill="#9fd8b4"/><circle cx="22" cy="28" r="4" fill="#e2492c"/><circle cx="36" cy="26" r="3" fill="#f4b400"/><circle cx="34" cy="38" r="4" fill="#7b4cc2"/><circle cx="24" cy="40" r="3" fill="#e2492c"/></svg></div><div><h3>Ensaladas de la casa</h3><p>Frescas, completas y con producto de temporada.</p></div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="burgers">
+      <div class="dishes">
+        <div class="dish"><div class="thumb t1"><svg viewBox="0 0 60 60"><path d="M12 26a18 12 0 0 1 36 0z" fill="#e0a24a"/><rect x="10" y="28" width="40" height="6" rx="3" fill="#6b3b1a"/><rect x="11" y="34" width="38" height="4" fill="#f4c430"/><path d="M12 40h36a4 4 0 0 1-4 6H16a4 4 0 0 1-4-6z" fill="#e0a24a"/></svg></div><div><h3>Dulce <span class="p">10€</span></h3><p>Doble carne, doble cheddar, bacon y mermelada de tomate.</p></div></div>
+        <div class="dish"><div class="thumb t3"><svg viewBox="0 0 60 60"><path d="M12 26a18 12 0 0 1 36 0z" fill="#e0a24a"/><rect x="10" y="28" width="40" height="6" rx="3" fill="#6b3b1a"/><rect x="11" y="34" width="38" height="4" fill="#c0581e"/><path d="M12 40h36a4 4 0 0 1-4 6H16a4 4 0 0 1-4-6z" fill="#e0a24a"/></svg></div><div><h3>Borracha <span class="p">11€</span></h3><p>Doble carne, doble cheddar, patatas paja y pulled barbacoa con Jack Daniel's.</p></div></div>
+        <div class="dish"><div class="thumb t2"><svg viewBox="0 0 60 60"><path d="M12 26a18 12 0 0 1 36 0z" fill="#e0a24a"/><rect x="10" y="28" width="40" height="6" rx="3" fill="#6b3b1a"/><rect x="11" y="34" width="38" height="4" fill="#7cc36b"/><path d="M12 40h36a4 4 0 0 1-4 6H16a4 4 0 0 1-4-6z" fill="#e0a24a"/></svg></div><div><h3>Chingona <span class="p">11€</span></h3><p>Doble carne, doble cheddar, crema de aguacate, pico de gallo, cebolla encurtida y nachos con salsa chipotle.</p></div></div>
+        <div class="dish"><div class="thumb t2"><svg viewBox="0 0 60 60"><path d="M12 26a18 12 0 0 1 36 0z" fill="#e0a24a"/><rect x="10" y="28" width="40" height="6" rx="3" fill="#6b3b1a"/><rect x="11" y="34" width="38" height="4" fill="#0b7a3e"/><path d="M12 40h36a4 4 0 0 1-4 6H16a4 4 0 0 1-4-6z" fill="#e0a24a"/></svg></div><div><h3>Bética <span class="p">10€</span></h3><p>Doble carne, doble cheddar, pepperoni, aros de cebolla y salsa big mac.</p><span class="badge">La de la casa 💚</span></div></div>
+      </div>
+      <p class="carta-note">🛵 Hamburguesas también con <b>servicio a domicilio</b>. Pídelas al 623 52 54 12.</p>
+    </div>
+
+    <div class="panel" id="mas">
+      <div class="dishes">
+        <div class="dish"><div class="thumb t1"><svg viewBox="0 0 60 60"><path d="M10 40l20-22 20 22z" fill="#f4d78a" stroke="#c9a34a" stroke-width="2"/><circle cx="24" cy="34" r="2" fill="#c9a34a"/><circle cx="34" cy="30" r="2" fill="#c9a34a"/></svg></div><div><h3>Tabla de quesos</h3><p>Selección de quesos con membrillo y frutos secos.</p></div></div>
+        <div class="dish"><div class="thumb t3"><svg viewBox="0 0 60 60"><path d="M8 36c10-16 34-16 44 0" fill="#b8323a"/><path d="M14 34c8-8 24-8 32 0" stroke="#f6d4c4" stroke-width="2" fill="none"/></svg></div><div><h3>Jamón ibérico</h3><p>De la Sierra, cortado como manda la tradición.</p></div></div>
+        <div class="dish"><div class="thumb t3"><svg viewBox="0 0 60 60"><path d="M16 38c-4-10 8-20 18-16 8 3 10 12 4 18" stroke="#ef7b52" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div><div><h3>Gambas de Huelva</h3><p>Las de toda la vida, como solo saben aquí.</p></div></div>
+        <div class="dish"><div class="thumb t1"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="34" rx="20" ry="12" fill="#e9c27a"/><circle cx="30" cy="30" r="8" fill="#fff"/><circle cx="30" cy="30" r="4" fill="#f4b400"/></svg></div><div><h3>Huevos rotos con ibérico</h3><p>Patatas, huevo de corral y lo mejor del cerdo ibérico.</p></div></div>
+      </div>
+      <p class="carta-note">Carta orientativa · Pregunta por los platos fuera de carta del día.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARA LLEVAR -->
+<section class="take" id="llevar">
+  <div class="wrap take-grid">
+    <div class="take-visual reveal">
+      <svg viewBox="0 0 200 200">
+        <path d="M50 70h100l-8 110H58z" fill="#c8a372"/>
+        <path d="M50 70h100l-8 110H58z" fill="url(#kraft)" opacity=".25"/>
+        <defs><pattern id="kraft" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#6b4a22"/></pattern></defs>
+        <path d="M75 70c0-30 50-30 50 0" stroke="#7a5a30" stroke-width="7" fill="none"/>
+        <use href="#crest" x="76" y="100" width="48" height="48"/>
+        <text x="100" y="168" text-anchor="middle" font-family="Inter" font-weight="800" font-size="11" fill="#06281a">PEÑA BÉTICA</text>
+        <!-- scarf -->
+        <path d="M140 60l30 10-12 90-14-4z" fill="#0b7a3e"/><path d="M146 80l18 6M144 100l18 6M142 120l18 6" stroke="#fff" stroke-width="7"/>
+      </svg>
+      <div class="bubble" style="top:8%;left:6%">💬 <b>Hola!</b> 2 Béticas y un San Jacobo para recoger a las 21:00 🙏</div>
+      <div class="bubble" style="bottom:9%;right:6%">✅ <b>¡Hecho!</b> Te lo tenemos listo. ¡Vamos Betis! 💚</div>
+    </div>
+    <div class="reveal">
+      <span class="hand" style="font-size:1.9rem">Que el partido no te pare</span>
+      <h2>Pide por WhatsApp y recoge tu pedido</h2>
+      <p>¿Partido en casa con los amigos? Elige lo que te apetezca, mándanos un WhatsApp y pásate a recogerlo. Así de fácil.</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg> Hamburguesas, raciones y platos de la carta</li>
+        <li><svg><use href="#i-check"/></svg> San Jacobo XXL (resérvalo con antelación)</li>
+        <li><svg><use href="#i-check"/></svg> Servicio a domicilio en hamburguesas</li>
+      </ul>
+      <a href="https://wa.me/34623525412?text=Hola%2C%20quiero%20hacer%20un%20pedido%20para%20recoger" target="_blank" rel="noopener" class="btn btn-green"><svg><use href="#i-wa"/></svg> Hacer mi pedido</a>
+    </div>
+  </div>
+</section>
+
+<!-- BETIS -->
+<div class="match">
+  <div class="wrap match-inner reveal">
+    <div>
+      <h2>Aquí se vive <em>en verdiblanco</em></h2>
+      <p>Todos los partidos del Betis en pantalla grande, con buena comida, cerveza fría y la mejor afición de la Sierra. Reserva tu mesa para el próximo partido.</p>
+    </div>
+    <div class="scoreboard"><span class="live">EN DIRECTO</span><b>BETIS</b><span class="sc">∞ – 0</span><b>RIVAL</b></div>
+  </div>
+</div>
+
+<!-- RESEÑAS -->
+<section>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="hand">Lo que opinan de nosotros</span>
+      <h2>Nuestros clientes hablan por nosotros</h2>
+    </div>
+    <div class="rating-box reveal">
+      <div class="big-score"><b>4,8</b><div class="stars">★★★★★</div><small>328 reseñas en Google</small></div>
+      <div>
+        <p style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--deep);line-height:1.3">Comida casera, raciones generosas y un trato de diez.</p>
+        <p style="color:var(--muted);margin-top:.5rem">Más de 300 clientes nos han valorado en Google. ¿Has venido? ¡Cuéntanos qué te pareció!</p>
+        <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&query=Pe%C3%B1a+B%C3%A9tica+Aracena+Calle+San+Pedro+36" target="_blank" rel="noopener"><svg><use href="#i-google"/></svg> Ver reseñas en Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISÍTANOS -->
+<section id="visitanos" style="padding-top:0">
+  <div class="wrap">
+    <div class="visit-grid reveal">
+      <div class="visit-info">
+        <span class="hand" style="font-size:1.8rem;color:var(--gold-2)">Te esperamos</span>
+        <h2>Visítanos en Aracena</h2>
+        <a class="line" href="https://www.google.com/maps/search/?api=1&query=Calle+San+Pedro+36+Aracena" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><small>Dirección</small><b>C/ San Pedro, nº 36 · Aracena (Huelva)</b></div></a>
+        <a class="line" href="tel:+34623525412"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><small>Reservas y pedidos</small><b>623 52 54 12</b></div></a>
+        <div class="line"><span class="ic"><svg><use href="#i-clock"/></svg></span><div><small>Horario</small><b>Todos los días</b></div></div>
+        <div class="week">
+          <div><span>Lunes a miércoles</span><span>09:30 – cierre</span></div>
+          <div><span>Jueves</span><span>16:00 – cierre</span></div>
+          <div><span>Viernes a domingo</span><span>10:00 – cierre</span></div>
+        </div>
+      </div>
+      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Calle%20San%20Pedro%2036%2C%20Aracena&z=16&output=embed" title="Mapa Peña Bética Aracena"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="reserve" id="reservar">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="hand">Guárdate tu sitio</span>
+      <h2>Reserva tu mesa</h2>
+      <p>Rellena el formulario y te llegará directamente a nuestro WhatsApp. Te confirmamos en un momento.</p>
+    </div>
+    <div class="form-card reveal">
+      <form id="form">
+        <div class="g2">
+          <label>Nombre<input name="nombre" required placeholder="Tu nombre"></label>
+          <label>Teléfono<input name="tel" type="tel" required placeholder="600 000 000"></label>
+        </div>
+        <div class="g3">
+          <label>Día<input name="dia" type="date" required></label>
+          <label>Hora<input name="hora" type="time" required></label>
+          <label>Personas<select name="pax"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>Más de 8</option></select></label>
+        </div>
+        <label>Motivo de la reserva</label>
+        <div class="chips">
+          <input type="radio" name="tipo" id="c1" value="Comida / cena" checked><label for="c1">Comida / cena</label>
+          <input type="radio" name="tipo" id="c2" value="Menú de Navidad"><label for="c2">🎄 Menú de Navidad</label>
+          <input type="radio" name="tipo" id="c3" value="Ver el partido del Betis"><label for="c3">⚽ Ver el partido</label>
+          <input type="radio" name="tipo" id="c4" value="San Jacobo XXL"><label for="c4">San Jacobo XXL</label>
+          <input type="radio" name="tipo" id="c5" value="Celebración / grupo"><label for="c5">🎉 Celebración</label>
+        </div>
+        <label>Comentarios<textarea name="msg" placeholder="Alergias, trona, terraza, lo que necesites..."></textarea></label>
+        <button class="btn btn-green" type="submit"><svg><use href="#i-wa"/></svg> Enviar reserva por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#inicio" class="brand"><svg class="crest"><use href="#crest"/></svg><span><b>Peña Bética</b><small>Aracena</small></span></a>
+      <span>C/ San Pedro, 36 · Aracena · Reservas 623 52 54 12</span>
+      <div class="socials">
+        <a href="https://instagram.com/p.beticaaracena" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://wa.me/34623525412" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Pe%C3%B1a+B%C3%A9tica+Aracena" target="_blank" rel="noopener" aria-label="Google"><svg><use href="#i-google"/></svg></a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Peña Bética Aracena · Beticismo con sabor a Sierra 💚</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/34623525412?text=Hola%2C%20quiero%20hacer%20una%20reserva" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+const h=document.querySelector('header');
+const s=()=>h.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',s);s();
+const m=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>m.classList.toggle('open');
+m.querySelectorAll('a').forEach(a=>a.onclick=()=>m.classList.remove('open'));
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.t).classList.add('active');
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const d=document.querySelector('input[name=dia]');d.min=new Date().toISOString().split('T')[0];
+
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const fecha=f.get('dia')?f.get('dia').split('-').reverse().join('/'):'';
+  const t=`¡Hola Peña Bética! Quiero reservar mesa:\n\n`+
+    `*Nombre:* ${f.get('nombre')}\n*Teléfono:* ${f.get('tel')}\n*Día:* ${fecha}\n*Hora:* ${f.get('hora')}\n*Personas:* ${f.get('pax')}\n*Motivo:* ${f.get('tipo')}\n*Comentarios:* ${f.get('msg')||'-'}`;
+  window.open('https://wa.me/34623525412?text='+encodeURIComponent(t),'_blank');
+});
+</script>
+</body>
+</html>
